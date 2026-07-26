@@ -1,0 +1,353 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+p,
+body {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:root {
+  --white: #ffffff;
+  --grey900: hsl(217, 19%, 35%);
+  --grey500: hsl(214, 17%, 51%);
+  --grey400: hsl(212, 23%, 69%);
+  --grey200: hsl(210, 46%, 95%);
+  --link: hsl(228, 45%, 44%);
+  --shadow-color: hsla(212, 23%, 69%, 0.5);
+
+  --radius: 10px;
+
+  /* Padding is tokenised per side because the mobile share bar bleeds out to
+     the card edges with negative margins and has to cancel it exactly. */
+  --card-padding-inline: 32px;
+  --card-padding-top: 36px;
+  --card-padding-bottom: 16px;
+
+  /* The title is one responsive preset, not a preset plus two overrides. */
+  --title-size: 1rem;
+  --title-line-height: 1.5;
+
+  /* The design's vertical rhythm is not a uniform stack gap: 12px from title
+     to description, then a wider step down to the author row. */
+  --gap-stack: 12px;
+  --gap-author-row: 32px;
+}
+
+/* Below ~340px the share bar runs out of room (it needs 206.5px of content
+   box), so buy back 16px of card padding rather than letting the button
+   collide with the Pinterest icon. */
+@media (max-width: 21.25rem) {
+  :root {
+    --card-padding-inline: 24px;
+  }
+}
+
+/* --- Type presets (from the design tokens) --- */
+
+.text-preset-1-bold {
+  font-size: var(--title-size);
+  line-height: var(--title-line-height);
+  letter-spacing: 0.0125em;
+  font-weight: 700;
+}
+
+.text-preset-2-bold {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  letter-spacing: 0.0092em;
+  font-weight: 700;
+}
+
+.text-preset-2-medium {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  letter-spacing: 0.0092em;
+  font-weight: 500;
+}
+
+.text-preset-3 {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  letter-spacing: 0.3846em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* --- Page --- */
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background-color: var(--grey200);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8125rem;
+}
+
+/* --- Card --- */
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 327px;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 40px 40px -10px var(--shadow-color);
+}
+
+.left-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.card-content-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+  padding: var(--card-padding-top) var(--card-padding-inline)
+    var(--card-padding-bottom);
+}
+
+.title {
+  color: var(--grey900);
+}
+
+.description {
+  color: var(--grey500);
+}
+
+/* --- Footer row: author + share --- */
+
+.extra-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(var(--gap-author-row) - var(--gap-stack));
+}
+
+.user-information-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.user-information {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.username {
+  color: var(--grey900);
+}
+
+.date {
+  color: var(--grey400);
+}
+
+/* --- Share button --- */
+
+.share-button {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--grey200);
+  cursor: pointer;
+}
+
+.share-button:focus-visible {
+  outline: 2px solid var(--grey500);
+  outline-offset: 2px;
+}
+
+.share-button img {
+  width: 15px;
+  height: 13px;
+}
+
+.share-icon-active {
+  display: none;
+}
+
+/* Hover darkens and flips to the white icon (4.09:1) — lightening the
+   background would have dropped the icon below the 3:1 non-text minimum. */
+.share-button:hover,
+.is-share-open .share-button {
+  background-color: var(--grey500);
+}
+
+.share-button:hover .share-icon,
+.is-share-open .share-icon {
+  display: none;
+}
+
+.share-button:hover .share-icon-active,
+.is-share-open .share-icon-active {
+  display: block;
+}
+
+/* --- Share panel --- */
+
+.tooltip-container {
+  display: contents;
+}
+
+.tooltip {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  /* The panel follows its trigger in the DOM so tab order is correct; on
+     mobile it is painted to the left of the button again. */
+  order: -1;
+}
+
+.tooltip img {
+  flex-shrink: 0;
+  width: 20px;
+  height: auto;
+}
+
+.share-text {
+  color: var(--grey400);
+}
+
+.is-share-open .tooltip {
+  display: flex;
+}
+
+/* --- Mobile share panel: dark bar filling the bottom of the card --- */
+
+@media (max-width: 47.9375rem) {
+  .is-share-open .user-information-container {
+    display: none;
+  }
+
+  .is-share-open .extra-information {
+    margin-inline: calc(-1 * var(--card-padding-inline));
+    margin-bottom: calc(-1 * var(--card-padding-bottom));
+    padding: 16px var(--card-padding-inline);
+    background-color: var(--grey900);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+}
+
+/* --- Attribution --- */
+
+.attribution {
+  text-align: center;
+  color: var(--grey900);
+}
+
+.attribution a {
+  color: var(--link);
+}
+
+/* --- Desktop --- */
+
+@media (min-width: 48rem) {
+  :root {
+    --card-padding-inline: 40px;
+    --card-padding-top: 32px;
+    --card-padding-bottom: 32px;
+    --title-size: 1.25rem;
+    --title-line-height: 1.4;
+    --gap-author-row: 20px;
+  }
+
+  .card-container {
+    flex-direction: row;
+    max-width: 730px;
+    min-height: 280px;
+  }
+
+  .left-image {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 285px;
+    height: auto;
+    object-position: left;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  /* Share panel becomes a tooltip floating above the button */
+  .tooltip-container {
+    display: block;
+    position: relative;
+  }
+
+  .tooltip {
+    display: flex;
+    visibility: hidden;
+    position: absolute;
+    bottom: calc(100% + 26px);
+    width: 248px;
+    padding: 18px 36px;
+    background-color: var(--grey900);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 10px var(--shadow-color);
+    /* Right-anchored by default: a centred 248px panel does not fit inside
+       the viewport between 768px and 895px and would force a horizontal
+       scrollbar while clipping the last icon. */
+    right: -8px;
+  }
+
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 12px solid var(--grey900);
+  }
+
+  .is-share-open .tooltip {
+    visibility: visible;
+  }
+}
+
+/* From 896px up the centred panel fits, which is what the 1440px design shows. */
+@media (min-width: 56rem) {
+  .tooltip {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .tooltip::after {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

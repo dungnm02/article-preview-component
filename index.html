@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Article preview component</title>
+
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <article class="card-container">
+        <img
+          class="left-image"
+          src="images/drawers.jpg"
+          alt="A wooden chest of drawers styled with a potted plant, stacked books and framed art"
+        />
+        <div class="card-content-container">
+          <h1 class="title text-preset-1-bold">
+            Shift the overall look and feel by adding these wonderful touches to
+            furniture in your home
+          </h1>
+          <p class="text-preset-2-medium description">
+            Ever been in a room and felt like something was missing? Perhaps it
+            felt slightly bare and uninviting. I’ve got some simple tips to help
+            you make any room feel complete.
+          </p>
+          <div class="extra-information">
+            <div class="user-information-container">
+              <img class="avatar" src="images/avatar-michelle.jpg" alt="" />
+              <div class="user-information">
+                <span class="username text-preset-2-bold"
+                  >Michelle Appleton</span
+                >
+                <time datetime="2020-06-28" class="date text-preset-2-medium"
+                  >28 Jun 2020</time
+                >
+              </div>
+            </div>
+            <div class="tooltip-container">
+              <!-- The trigger precedes the panel it controls so that tabbing
+                   forward from the button reaches the share links. -->
+              <button
+                class="share-button"
+                type="button"
+                aria-label="Share"
+                aria-expanded="false"
+                aria-controls="share-panel"
+              >
+                <img class="share-icon" src="images/icon-share.svg" alt="" />
+                <img
+                  class="share-icon-active"
+                  src="images/icon-share-white.svg"
+                  alt=""
+                />
+              </button>
+              <div class="tooltip" id="share-panel">
+                <span class="share-text text-preset-3">Share</span>
+                <a
+                  href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdungnm02.github.io%2Farticle-preview-component%2F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on Facebook"
+                >
+                  <img src="images/icon-facebook.svg" alt="" />
+                </a>
+                <a
+                  href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdungnm02.github.io%2Farticle-preview-component%2F&amp;text=Shift%20the%20overall%20look%20and%20feel%20by%20adding%20these%20wonderful%20touches%20to%20furniture%20in%20your%20home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on Twitter"
+                >
+                  <img src="images/icon-twitter.svg" alt="" />
+                </a>
+                <a
+                  href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fdungnm02.github.io%2Farticle-preview-component%2F&amp;description=Shift%20the%20overall%20look%20and%20feel%20by%20adding%20these%20wonderful%20touches%20to%20furniture%20in%20your%20home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on Pinterest"
+                >
+                  <img src="images/icon-pinterest.svg" alt="" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="attribution text-preset-2-medium">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="https://github.com/dungnm02">dungnm02</a>.
+    </footer>
+  </body>
+</html>
